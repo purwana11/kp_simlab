@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /simlab/
+
+# Jangan rewrite file/folder yang sudah ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Semua request → public/index.php
+RewriteRule ^(.*)$ public/index.php [QSA,L]
