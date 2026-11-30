@@ -1,6 +1,15 @@
 <?php
 use App\Core\View;
 
+/** @var int $totalAssets */
+/** @var array{baik: int, rusak: int, diperbaiki: int} $counts */
+/** @var int $openReportsCount */
+/** @var array<int, array<string, mixed>> $upcomingSchedules */
+/** @var array<string, array{baik: int, rusak: int, diperbaiki: int}> $chartRooms */
+/** @var array<int, array<string, mixed>> $expiringWarranties */
+/** @var array<int, array<string, mixed>> $lowSpareparts */
+/** @var array<int, array<string, mixed>> $overdueSchedules */
+/** @var array<int, array<string, mixed>> $criticalReports */
 $roomLabels  = array_keys($chartRooms);
 $baikData    = array_map(fn($r) => $r['baik'], array_values($chartRooms));
 $rusakData   = array_map(fn($r) => $r['rusak'], array_values($chartRooms));
